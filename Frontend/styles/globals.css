@@ -1,0 +1,110 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+}
+
+/* HEADER */
+h2 {
+  text-align: center;
+  margin: 20px 0;
+}
+
+/* NAVBAR */
+nav {
+  background: #111;
+  padding: 15px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #00d2ff;
+}
+
+/* LOGOUT BUTTON */
+nav button {
+  margin-left: auto;
+  background: crimson;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+nav button:hover {
+  background: darkred;
+}
+
+/* FORMS */
+form {
+  width: 320px;
+  margin: 40px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #00d2ff;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: #00d2ff;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #009ec3;
+}
+
+/* EVENTS GRID */
+.event-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  padding: 20px;
+}
+
+/* EVENT CARD */
+.event-card {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+/* DELETE BUTTON */
+.delete-btn {
+  background: red;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.delete-btn:hover {
+  background: darkred;
+}
