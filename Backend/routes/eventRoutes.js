@@ -4,11 +4,13 @@ const router = express.Router();
 const {
   createEvent,
   getEvents,
+  updateEvent,
   deleteEvent
 } = require("../controllers/eventController");
 
 router.post("/", createEvent);
 router.get("/", getEvents);
+router.put("/:id", updateEvent);     // IMPORTANT (EDIT FIX)
 router.delete("/:id", deleteEvent);
 
 module.exports = router;

@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 import API from "../services/api";
 
 export default function CreateEvent() {
+
   const router = useRouter();
 
   const [form, setForm] = useState({
@@ -13,19 +14,24 @@ export default function CreateEvent() {
   });
 
   useEffect(() => {
-    if (!localStorage.getItem("token")) {
-      router.push("/login");
+    const role = localStorage.getItem("role");
+
+    if (!role || role === "user") {
+      router.push("/");
     }
   }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     await API.post("/events", form);
+
     router.push("/");
   };
 
   return (
     <form onSubmit={handleSubmit}>
+
       <input
         placeholder="Title"
         onChange={(e) =>
@@ -55,6 +61,7 @@ export default function CreateEvent() {
       />
 
       <button>Create Event</button>
+
     </form>
   );
 }
