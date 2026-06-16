@@ -5,13 +5,13 @@ const connectDB = require("./config/db");
 
 const authRoutes = require("./routes/authRoutes");
 const eventRoutes = require("./routes/eventRoutes");
+const feedbackRoutes = require("./routes/feedbackRoutes");
 
 dotenv.config();
 connectDB();
 
 const app = express();
 
-// ✅ CORS FIX (VERY IMPORTANT)
 app.use(cors({
   origin: "http://localhost:3000",
   methods: ["GET", "POST", "PUT", "DELETE"],
@@ -20,11 +20,10 @@ app.use(cors({
 
 app.use(express.json({ limit: "10mb" }));
 
-// ROUTES
 app.use("/api/auth", authRoutes);
 app.use("/api/events", eventRoutes);
+app.use("/api/feedback", feedbackRoutes);
 
-// TEST ROUTE
 app.get("/", (req, res) => {
   res.send("Backend running 🚀");
 });
